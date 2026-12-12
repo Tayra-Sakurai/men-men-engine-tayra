@@ -1,0 +1,85 @@
+[build-system]
+requires = ["hatchling>=1.31"]
+build-backend = "hatchling.build"
+
+[project]
+name = "men-men-engine-tayra"
+dynamic = ["version"]
+description = 'Machine learning engine for MenMen.'
+readme = "README.md"
+requires-python = ">=3.14"
+license = "AGPL-3.0-or-later"
+keywords = [
+  "machine learning",
+  "onnx",
+]
+authors = [
+  { name = "Tayra Sakurai", email = "b4151069@edu.kit.ac.jp" },
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Programming Language :: Python :: Implementation :: PyPy",
+]
+dependencies = [
+  "torch>=2.15,<3",
+  "ollama>=0.6,<1",
+  "onnx>=1.23,<2",
+  "numpy>=2.5",
+]
+
+[dependency-groups]
+dev = [
+  "hatch>=1.18",
+  "hatchling>=1.33",
+  "sphinx>=9.2",
+  "pydata-sphinx-theme>=0.25",
+  "numpydoc>=1.11",
+  "pytest>=9.2",
+]
+
+[project.urls]
+Documentation = "https://github.com/Tayra-Sakurai/men-men-engine-tayra#readme"
+Issues = "https://github.com/Tayra-Sakurai/men-men-engine-tayra/issues"
+Source = "https://github.com/Tayra-Sakurai/men-men-engine-tayra"
+
+[tool.hatch.version]
+path = "src/men_men_engine_tayra/__about__.py"
+
+[tool.hatch.envs.types]
+extra-dependencies = [
+  "mypy>=1.0.0",
+]
+[tool.hatch.envs.types.scripts]
+check = "mypy --install-types --non-interactive {args:src/men_men_engine_tayra tests}"
+
+[tool.coverage.run]
+source_pkgs = ["men_men_engine_tayra", "tests"]
+branch = true
+parallel = true
+omit = [
+  "src/men_men_engine_tayra/__about__.py",
+]
+
+[tool.coverage.paths]
+men_men_engine_tayra = ["src/men_men_engine_tayra", "*/men-men-engine-tayra/src/men_men_engine_tayra"]
+tests = ["tests", "*/men-men-engine-tayra/tests"]
+
+[tool.hatch.envs.default]
+python = "3.14"
+dependency-groups = [
+  "dev",
+]
+
+[tool.hatch.envs.hatch-test]
+python = ["3.15", "3.14"]
+
+[tool.coverage.report]
+exclude_lines = [
+  "no cov",
+  "if __name__ == .__main__.:",
+  "if TYPE_CHECKING:",
+]
