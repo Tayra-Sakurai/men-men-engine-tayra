@@ -4,12 +4,13 @@
 This repository contains a PyTorch codebase for training, evaluating, and running inference on deep learning models, managed and built with Hatch.
 
 - **Language & Runtime:** Python 3.14+ (`requires-python = ">=3.14"`)
-- **Deep Learning Framework:** PyTorch (`torch`, `torchvision`, `torchaudio`)
+- **Deep Learning Framework:** PyTorch (`torch`)
 - **Environment, Test, Lint & Build Tool:** `hatch` (`pyproject.toml` environments, scripts, and build backend)
 
 ## Directory Layout
-- `src/<package_name>/` — Core library code (models, datasets, losses, training loop, inference)
+- `src/men_men_engine_tayra/` — Core library code (models, datasets, losses, training loop, inference)
 - `tests/` — Unit and integration tests (CPU-friendly smoke tests)
+- `data/` - Sample dataset for testing
 - `outputs/` — Checkpoints, TensorBoard/W&B logs, and eval artifacts (gitignored)
 - `dist/` — Build artifacts produced by `hatch build` (gitignored)
 
@@ -19,17 +20,9 @@ Always run commands from the repository root using `hatch`.
 - **Create / sync environment & install editable package:**
   `hatch env create` (or `hatch run python --version` to bootstrap the default environment)
 - **Run unit & smoke tests:**
-  `hatch run test` (or `hatch run pytest -q`)
-- **Lint & type-check:**
-  `hatch run lint:check` (or `hatch run ruff check . && hatch run ruff format --check . && hatch run mypy src tests`)
-- **Format code:**
-  `hatch run lint:fmt` (or `hatch run ruff check --fix . && hatch run ruff format .`)
+  `hatch test -a`
 - **Build package artifacts (sdist & wheel):**
   `hatch build`
-- **Quick CPU training smoke test (2 steps, small batch):**
-  `hatch run python scripts/train.py --config configs/debug_cpu.yaml trainer.max_steps=2 trainer.device=cpu`
-- **Run evaluation on a checkpoint:**
-  `hatch run python scripts/evaluate.py --config configs/base.yaml --checkpoint outputs/latest.pt`
 
 ## PyTorch & Engineering Conventions
 
