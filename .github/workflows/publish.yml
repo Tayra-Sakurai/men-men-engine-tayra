@@ -1,0 +1,78 @@
+name: Publish package to PyPI
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The tag
+        type: string
+        required: true
+
+  push:
+    tags:
+      - v*.*.*
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build the package
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v7
+
+      - name: Install Hatch
+        uses: pypa/hatch@install
+
+      - name: Build the package
+        run: hatch build
+
+      - name: Upload the build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          path: |
+            dist/**
+          name: dist
+
+  upload:
+    name: Upload to PyPI
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    environment:
+      name: pypi
+      url: https://pypi.org/p/men-men-engine-tayra
+    needs: build
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: dist/
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+
+  release:
+    name: Make a release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v8
+        with:
+          path: dist/
+      - name: Make a release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v3
+        with:
+          files: dist/**
+          draft: true
+      - name: Make a release
+        if: github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v3
+        with:
+          files: dist/**
+          draft: true
+          tag_name: ${{ github.event.inputs.tag }}
