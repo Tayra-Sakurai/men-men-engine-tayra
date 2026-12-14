@@ -30,7 +30,7 @@ def export_to_onnx(
         The export did not go successfully.
     """
     model.eval()
-    onnx_program = torch.onnx.export(model, sample_input, dynamo=True)
+    onnx_program = torch.onnx.export(model, sample_input, dynamo=True, input_names=['input'], output_names=['output'])
     if not onnx_program:
         raise TypeError('Invalid ONNX export operation.')
     onnx_program.save(file_path)
