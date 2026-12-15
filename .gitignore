@@ -226,4 +226,4 @@ __marimo__/
 
 # Special gitignores
 outputs/
-data/
+*.jsonl

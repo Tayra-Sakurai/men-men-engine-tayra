@@ -1,9 +1,9 @@
 """CLI tools."""
-from .config import CONFIG_FILE, DATA_FILE_NAME, DATA_PATH, PYTORCH_FILE_NAME, PYTORCH_PATH, ONNX_FILE_NAME, ONNX_PATH
+from .config import CONFIG_FILE, DATA_FILE_NAME, DATA_PATH, PYTORCH_FILE_NAME, PYTORCH_PATH, ONNX_FILE_NAME, ONNX_PATH, BATCH_SIZE
 import argparse
 from .models import MenMenClassificationConfig, MenMenClassificationModel
 from .exportor import export_to_onnx
-from .loader import StreamingJsonlDataset, load_menmen_config
+from .loader import StreamingJsonlDataset, load_menmen_config, load_config
 from .trainer import train
 from pathlib import Path
 from torch.utils.data import DataLoader
@@ -43,6 +43,13 @@ def main(
         type=str,
         default=str(Path(PYTORCH_PATH) / PYTORCH_FILE_NAME),
         help='The .pth file store.'
+    )
+    parser.add_argument(
+        '-t',
+        '--torch-output',
+        type=str,
+        default=None,
+        help='The .pth file output path. Defaults to --pytorch value.'
     )
     parser.add_argument(
         '-o',
@@ -87,15 +94,15 @@ def main(
     )
     ns = parser.parse_args(args) if len(args) > 0 else parser.parse_args()
     config: MenMenClassificationConfig = load_menmen_config(ns.config, in_dims=ns.dims, hidden_dims=ns.reduced, dropout=ns.dropout)
-    dataset = StreamingJsonlDataset(ns.config, ns.data)
-    dataloader = DataLoader(dataset)
+    dataset = StreamingJsonlDataset(load_config(ns.config), ns.data)
+    dataloader = DataLoader(dataset, batch_size=BATCH_SIZE)
     model = MenMenClassificationModel(config)
     if Path(ns.pytorch).exists():
-        model.load_state_dict(torch.load(ns.pytorch, weights_only=True, map_location='cpu'), strict=False)
+        model.load_state_dict(torch.load(ns.pytorch, weights_only=False, map_location='cpu'), strict=False)
     train(model, dataloader, ns.epochs, ns.learning_rate)
     sample_input = torch.rand((ns.dims,), dtype=torch.float32),
     export_to_onnx(model, sample_input, ns.onnx)
-    torch.save(model, ns.pytorch)
+    torch.save(model.state_dict(), ns.torch_output or ns.pytorch)
 
 
 if __name__ == '__main__':

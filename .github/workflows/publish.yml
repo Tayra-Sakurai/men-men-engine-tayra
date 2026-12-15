@@ -15,7 +15,19 @@ permissions:
   contents: read
 
 jobs:
+  test:
+    name: Test the package
+    runs-on: windows-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+      - name: Install Hatch
+        uses: pypa/hatch@install
+      - name: Test package
+        run: hatch test -a
+
   build:
+    needs: test
     name: Build the package
     runs-on: ubuntu-latest
     steps:

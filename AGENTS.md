@@ -10,7 +10,9 @@ This repository contains a PyTorch codebase for training, evaluating, and runnin
 ## Directory Layout
 - `src/men_men_engine_tayra/` — Core library code (models, datasets, losses, training loop, inference)
 - `tests/` — Unit and integration tests (CPU-friendly smoke tests)
-- `data/` - Sample dataset for testing
+- `sample/config/` - Sample configuration JSON for testing
+- `sample/torch/` - Sample `.pth` files for testing
+- `sample/data/` - Sample dataset for testing
 - `outputs/` — Checkpoints, TensorBoard/W&B logs, and eval artifacts (gitignored)
 - `dist/` — Build artifacts produced by `hatch build` (gitignored)
 

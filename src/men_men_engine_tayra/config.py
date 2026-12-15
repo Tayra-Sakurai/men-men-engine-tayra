@@ -48,3 +48,5 @@ class ConfigDict(TypedDict):
 DATA_FILE_NAME = 'data.jsonl'
 PYTORCH_FILE_NAME = 'model.pth'
 ONNX_FILE_NAME = 'model.onnx'
+
+BATCH_SIZE: int = 32
