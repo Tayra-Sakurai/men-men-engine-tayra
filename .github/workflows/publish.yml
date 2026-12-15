@@ -26,7 +26,7 @@ jobs:
       - name: Set up Ollama
         uses: ai-action/setup-ollama@v2
       - name: Pull the model
-        run: ollama pull $MODEL_NAME
+        run: ollama pull "${{ env.MODEL_NAME }}"
       - name: Install Hatch
         uses: pypa/hatch@install
       - name: Test package
