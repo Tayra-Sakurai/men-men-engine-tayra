@@ -53,6 +53,30 @@ jobs:
             dist/**
           name: dist
 
+  build-installer:
+    needs: test
+    name: Build an installer
+    runs-on: windows-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v7
+
+      - name: Install Hatch
+        uses: pypa/hatch@install
+
+      - name: Generate installer
+        shell: pwsh
+        run: |
+          hatch env create geninstaller
+          hatch shell geninstaller
+          pyinstaller --onefile ".\src\men_men_engine_tayra\cli.py"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist-installer
+          path: dist/**
+
   upload:
     name: Upload to PyPI
     runs-on: ubuntu-latest
@@ -66,13 +90,14 @@ jobs:
       - name: Download artifacts
         uses: actions/download-artifact@v8
         with:
+          name: dist
           path: dist/
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
 
   release:
     name: Make a release
-    needs: build
+    needs: [build, build-installer]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -80,7 +105,9 @@ jobs:
       - name: Download artifact
         uses: actions/download-artifact@v8
         with:
+          name: dist*
           path: dist/
+          merge-multiple: true
       - name: Make a release
         if: github.ref_type == 'tag'
         uses: softprops/action-gh-release@v3

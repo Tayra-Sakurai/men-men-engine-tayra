@@ -54,6 +54,9 @@ test = [
   "pandas>=3.1",
   "pytest>=9.2",
 ]
+installer = [
+  "pyinstaller>=6.22",
+]
 dev = [
   { include-group = "build" },
   { include-group = "docs" },
@@ -101,10 +104,19 @@ dependency-groups = [
   "build",
   "test",
 ]
-platform = [ "windows" ]
+platforms = [
+  "windows",
+]
 
 [[tool.hatch.envs.hatch-test.matrix]]
 python = ["3.15", "3.14"]
+
+[tool.hatch.envs.geninstaller]
+python = "3.15"
+dependency-groups = [
+  "installer",
+]
+platforms = ["windows"]
 
 [tool.coverage.report]
 exclude_lines = [
