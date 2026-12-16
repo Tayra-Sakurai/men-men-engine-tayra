@@ -104,7 +104,7 @@ jobs:
       - name: Download artifact
         uses: actions/download-artifact@v8
         with:
-          name: dist*
+          pattern: dist*
           path: dist/
           merge-multiple: true
       - name: Make a release
