@@ -39,30 +39,22 @@ def _get_document_folder() -> Path:
         (wintypes.BYTE * 8)(*u.bytes[8:])
     )
 
-    shell32 = ctypes.WinDLL('shell32', use_last_error=True)
-    ole32 = ctypes.WinDLL('ole32', use_last_error=True)
-
-    SHGetKnownFolderPath = shell32.SHGetKnownFolderPath
-    SHGetKnownFolderPath.argtypes = [
+    SHGetKnownFolderPath = ctypes.WINFUNCTYPE(
+        ctypes.HRESULT,
         ctypes.POINTER(GUID),
         wintypes.DWORD,
         wintypes.HANDLE,
-        ctypes.POINTER(wintypes.LPWSTR),
-    ]
-    SHGetKnownFolderPath.restype = wintypes.HRESULT
-
-    CoTaskMemFree = ole32.CoTaskMemFree
-    CoTaskMemFree.argtypes = [
         ctypes.POINTER(ctypes.c_void_p),
-    ]
-    CoTaskMemFree.restype = None
+    )(("SHGetKnownFolderPath", ctypes.windll.shell32))
+
+    CoTaskMemFree = ctypes.WINFUNCTYPE(
+        None,
+        ctypes.c_void_p,
+    )(("CoTaskMemFree", ctypes.windll.ole32))
 
     path_ptr = ctypes.c_void_p()
     hr = SHGetKnownFolderPath(
-        ctypes.byref(guid),
-        0,
-        None,
-        ctypes.byref(path_ptr)
+        ctypes.byref(guid), 0, None, ctypes.byref(path_ptr)
     )
 
     if hr < 0:
