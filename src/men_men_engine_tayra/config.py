@@ -53,11 +53,11 @@ def _get_document_folder() -> Path:
 
     CoTaskMemFree = ole32.CoTaskMemFree
     CoTaskMemFree.argtypes = [
-        ctypes.POINTER(wintypes.LPVOID),
+        ctypes.POINTER(ctypes.c_void_p),
     ]
     CoTaskMemFree.restype = None
 
-    path_ptr = wintypes.LPWSTR()
+    path_ptr = ctypes.c_void_p()
     hr = SHGetKnownFolderPath(
         ctypes.byref(guid),
         0,
@@ -70,7 +70,7 @@ def _get_document_folder() -> Path:
 
     try:
         if path_ptr.value:
-            return Path(path_ptr.value).resolve()
+            return Path(ctypes.wstring_at(path_ptr.value)).resolve()
         else:
             raise TypeError('Invalid path.')
     finally:
