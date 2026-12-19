@@ -68,7 +68,7 @@ jobs:
         shell: pwsh
         run: |
           hatch env create geninstaller
-          hatch run geninstaller:pyinstaller --onefile ./src/men_men_engine_tayra/cli.py
+          hatch run geninstaller:pyinstaller --onefile ./scripts/cliscript.py
 
       - name: Upload artifact
         uses: actions/upload-artifact@v7

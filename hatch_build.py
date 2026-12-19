@@ -12,4 +12,4 @@ class CustomBuildHook(BuildHookInterface):
             )
 
         if self.target_name == "wheel":
-            build_data["tag"] = "cp315-none-win_amd64"
+            build_data["tag"] = "cp314-none-win_amd64"
