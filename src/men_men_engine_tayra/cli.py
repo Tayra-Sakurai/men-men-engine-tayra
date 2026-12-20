@@ -101,6 +101,8 @@ def main(
         model.load_state_dict(torch.load(ns.pytorch, weights_only=False, map_location='cpu'), strict=False)
     train(model, dataloader, ns.epochs, ns.learning_rate)
     sample_input = torch.rand((ns.dims,), dtype=torch.float32),
+    onnx_path = Path(ns.onnx).resolve().parent
+    onnx_path.mkdir(parents=True, exist_ok=True)
     export_to_onnx(model, sample_input, ns.onnx)
     torch.save(model.state_dict(), ns.torch_output or ns.pytorch)
 
