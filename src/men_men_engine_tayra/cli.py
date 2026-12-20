@@ -104,6 +104,8 @@ def main(
     onnx_path = Path(ns.onnx).resolve().parent
     onnx_path.mkdir(parents=True, exist_ok=True)
     export_to_onnx(model, sample_input, ns.onnx)
+    pth_path = Path(ns.torch_output or ns.pytorch).resolve().parent
+    pth_path.mkdir(parents=True, exist_ok=True)
     torch.save(model.state_dict(), ns.torch_output or ns.pytorch)
 
 
