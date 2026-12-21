@@ -6,6 +6,14 @@ import ctypes
 from ctypes import wintypes
 import uuid
 
+# Constants about the mutex
+
+MUTEX_NAME = 'Local\\MenMenEngineMutex'
+STOP_EVENT_NAME = 'Local\\MenMenEngineStopEvent'
+ERR_ALREADY_EXISTS = 183
+INFINITE = 0xffffffff
+
+# General configurations
 
 def config_menmen(
     **kwargs: str
