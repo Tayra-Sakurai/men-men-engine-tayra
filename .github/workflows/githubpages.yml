@@ -1,0 +1,45 @@
+name: Make GitHub Pages
+on:
+  workflow_dispatch:
+
+  push:
+    branches:
+      - main
+    paths:
+      - docs/**
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build the page
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v7
+
+      - name: Install Hatch
+        uses: pypa/hatch@install
+
+      - name: Build GitHub Pages
+        run: hatch run docs:sphinx-build -M html ./docs/source ./docs/build
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs/build/html
+
+  upload:
+    needs: build
+    name: Upload to GitHub Pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+
+    steps:
+      - name: Deploy pages
+        id: deploy
+        uses: actions/deploy-pages@v5
