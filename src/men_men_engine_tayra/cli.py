@@ -117,6 +117,7 @@ def main(
         pth_path = Path(ns.torch_output or ns.pytorch).resolve().parent
         pth_path.mkdir(parents=True, exist_ok=True)
         torch.save(model.state_dict(), ns.torch_output or ns.pytorch)
+        Path(ns.data).unlink(missing_ok=True)
     except SystemExit as e:
         print(e)
     finally:
