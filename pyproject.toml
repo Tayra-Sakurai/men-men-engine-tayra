@@ -64,7 +64,7 @@ dev = [
 ]
 
 [project.urls]
-Documentation = "https://github.com/Tayra-Sakurai/men-men-engine-tayra#readme"
+Documentation = "https://tayra-sakurai.github.io/men-men-engine-tayra"
 Issues = "https://github.com/Tayra-Sakurai/men-men-engine-tayra/issues"
 Source = "https://github.com/Tayra-Sakurai/men-men-engine-tayra"
 

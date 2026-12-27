@@ -113,6 +113,8 @@ def main(
         sample_input = torch.rand((ns.dims,), dtype=torch.float32),
         onnx_path = Path(ns.onnx).resolve().parent
         onnx_path.mkdir(parents=True, exist_ok=True)
+        if Path(ns.onnx).resolve().exists():
+            Path(ns.onnx).resolve().unlink()
         export_to_onnx(model, sample_input, ns.onnx)
         pth_path = Path(ns.torch_output or ns.pytorch).resolve().parent
         pth_path.mkdir(parents=True, exist_ok=True)
