@@ -107,8 +107,8 @@ def main(
         dataset = StreamingJsonlDataset(load_config(ns.config), ns.data)
         dataloader = DataLoader(dataset, batch_size=BATCH_SIZE)
         model = MenMenClassificationModel(config)
-        if Path(ns.pytorch).exists():
-            model.load_state_dict(torch.load(ns.pytorch, weights_only=True, map_location='cpu'), strict=False)
+        # if Path(ns.pytorch).exists():
+        #     model.load_state_dict(torch.load(ns.pytorch, weights_only=True, map_location='cpu'), strict=False)
         train(model, dataloader, ns.epochs, ns.learning_rate)
         sample_input = torch.rand((ns.dims,), dtype=torch.float32),
         onnx_path = Path(ns.onnx).resolve().parent
@@ -118,7 +118,7 @@ def main(
         export_to_onnx(model, sample_input, ns.onnx)
         pth_path = Path(ns.torch_output or ns.pytorch).resolve().parent
         pth_path.mkdir(parents=True, exist_ok=True)
-        torch.save(model.state_dict(), ns.torch_output or ns.pytorch)
+        # torch.save(model.state_dict(), ns.torch_output or ns.pytorch)
         Path(ns.data).unlink(missing_ok=True)
     except SystemExit as e:
         print(e)
