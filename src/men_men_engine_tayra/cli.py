@@ -108,7 +108,7 @@ def main(
         dataloader = DataLoader(dataset, batch_size=BATCH_SIZE)
         model = MenMenClassificationModel(config)
         if Path(ns.pytorch).exists():
-            model.load_state_dict(torch.load(ns.pytorch, weights_only=False, map_location='cpu'), strict=False)
+            model.load_state_dict(torch.load(ns.pytorch, weights_only=True, map_location='cpu'), strict=False)
         train(model, dataloader, ns.epochs, ns.learning_rate)
         sample_input = torch.rand((ns.dims,), dtype=torch.float32),
         onnx_path = Path(ns.onnx).resolve().parent
